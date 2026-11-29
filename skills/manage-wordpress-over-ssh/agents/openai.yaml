@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage WordPress over SSH"
+  short_description: "Manage shared-host WordPress sites with WP-CLI over SSH"
+  default_prompt: "Use $manage-wordpress-over-ssh to audit the WordPress site on my SSH host."

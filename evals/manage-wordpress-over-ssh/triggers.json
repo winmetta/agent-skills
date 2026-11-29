@@ -1,0 +1,54 @@
+[
+  {
+    "query": "can you check my WordPress site on dreamhost? I have an ssh alias called mysite in my config. Are the plugins up to date and is the core intact?",
+    "should_trigger": true
+  },
+  {
+    "query": "wp-cli says there are 4 plugin updates on the blog. update woocommerce first but back up the database before you touch anything",
+    "should_trigger": true
+  },
+  {
+    "query": "I want you to audit our wordpress install over ssh, checksums, cron, admin users, the works. host is a shared server",
+    "should_trigger": true
+  },
+  {
+    "query": "ssh into the host for blog.example.org and publish draft post 'Spring retreat schedule'",
+    "should_trigger": true
+  },
+  {
+    "query": "we moved from http to https, run a search-replace on the WordPress database for the old URLs, dry run first",
+    "should_trigger": true
+  },
+  {
+    "query": "we are retiring old.example. redirect it to https://new.example with .htaccess on the dreamhost account, keep the path",
+    "should_trigger": true
+  },
+  {
+    "query": "ssh-copy-id keeps asking for a password and I can't get into my shared hosting account to run wp-cli. how do I fix my ssh config?",
+    "should_trigger": true
+  },
+  {
+    "query": "take a backup of the WordPress files and database on the shared server before I change themes",
+    "should_trigger": true
+  },
+  {
+    "query": "use the WordPress REST API with an application password to create a post from my script",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a local WordPress dev environment with docker compose and a custom theme",
+    "should_trigger": false
+  },
+  {
+    "query": "change the DNS A record for my domain in the DreamHost panel and set up email forwarding",
+    "should_trigger": false
+  },
+  {
+    "query": "write a PHP plugin that adds a custom post type for events to WordPress",
+    "should_trigger": false
+  },
+  {
+    "query": "deploy my Next.js app to a Vercel project and add a redirect from /old to /new in next.config.js",
+    "should_trigger": false
+  }
+]
