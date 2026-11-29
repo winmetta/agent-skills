@@ -17,11 +17,11 @@ Read this before changing a `.htaccess` file on the host, for example to retire 
 
 ## 3. Back up, then write
 
-Both commands below run **on the host**, so send them with `ssh`. The first takes the backup and never overwrites an earlier one:
+Both commands below run **on the host**, so send them with `ssh`. The first takes a backup named with the date and time, so every change gets its own and none is overwritten:
 
 ```bash
 ssh -o BatchMode=yes <alias> 'mkdir -p ~/htaccess-backups
-B=~/htaccess-backups/<domain>.htaccess.$(date +%F)
+B=~/htaccess-backups/<domain>.htaccess.$(date +%F-%H%M)
 [ -e "$B" ] && echo "backup exists: $B" || cp -p ~/<domain>/.htaccess "$B"'
 ```
 
@@ -67,7 +67,7 @@ The `.well-known/acme-challenge/` exception is there so the host can renew the c
 ## Roll back
 
 ```bash
-cp -p ~/htaccess-backups/<domain>.htaccess.<date> ~/<domain>/.htaccess
+cp -p ~/htaccess-backups/<domain>.htaccess.<date-time> ~/<domain>/.htaccess
 ```
 
 A 301 already cached in browsers goes away only when their cache expires or is cleared; tell the people who use the old address.
