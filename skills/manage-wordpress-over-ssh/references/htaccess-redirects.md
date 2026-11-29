@@ -17,13 +17,15 @@ Read this before changing a `.htaccess` file on the host, for example to retire 
 
 ## 3. Back up, then write
 
+Both commands below run **on the host**, so send them with `ssh`. The first takes the backup and never overwrites an earlier one:
+
 ```bash
-mkdir -p ~/htaccess-backups
+ssh -o BatchMode=yes <alias> 'mkdir -p ~/htaccess-backups
 B=~/htaccess-backups/<domain>.htaccess.$(date +%F)
-[ -e "$B" ] && echo "backup exists: $B" || cp -p ~/<domain>/.htaccess "$B"   # never overwrite an earlier backup
+[ -e "$B" ] && echo "backup exists: $B" || cp -p ~/<domain>/.htaccess "$B"'
 ```
 
-Write the new file next to the old one and move it into place, so there is never a half-written `.htaccess`. Use a **quoted** heredoc delimiter so `$1`, `\.` and `%{…}` reach the file unchanged:
+The second writes the new file next to the old one and moves it into place, so there is never a half-written `.htaccess`. Use a **quoted** heredoc delimiter so `$1`, `\.` and `%{…}` reach the file unchanged:
 
 ```bash
 ssh -o BatchMode=yes <alias> 'cat > ~/<domain>/.htaccess.new <<"EOF"

@@ -4,7 +4,7 @@ Run each from the WordPress folder: `ssh -o BatchMode=yes <alias> 'cd <wp-path> 
 
 ## Audit
 
-All read-only. Set `P` to the WordPress folder once, then paste the block into one `ssh -o BatchMode=yes <alias> '...'` call (or save it as a local file and send it with `ssh <alias> bash -s < file`). Nothing below assumes a folder other than `P`.
+All read-only. Set `P` to the WordPress folder once, then send the block to the host on standard input: put it in a local file and run `ssh -o BatchMode=yes <alias> bash -s < file`, or use a quoted heredoc (`ssh <alias> bash -s <<'EOF'` … `EOF`). Don't paste it inside a single-quoted `ssh <alias> '...'` argument: the block contains single quotes, which would end the string early. Nothing below assumes a folder other than `P`.
 
 ```bash
 P=<wp-path>; cd "$P" || exit 1
