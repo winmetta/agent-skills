@@ -1,13 +1,13 @@
 name: Version check
 
-# Weekly check of the versions Dependabot can't update (runtimes and CLIs in
+# Monthly check of the versions Dependabot can't update (runtimes and CLIs in
 # mise.toml, .tool-versions, .nvmrc, engines, ...), listed in
 # .github/version-check.json. Opens or updates one issue while something needs
 # attention and closes it when everything is current. A failed lookup fails the
 # run and leaves the issue as it is.
 on:
   schedule:
-    - cron: '0 13 * * 1' # Mondays 13:00 UTC
+    - cron: '0 13 1 * *' # 1st of the month, 13:00 UTC
   workflow_dispatch:
 
 permissions:

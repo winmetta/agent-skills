@@ -4,7 +4,7 @@
   { "query": "set up something that tells us when the Node LTS or terraform CLI in mise.toml gets outdated", "should_trigger": true },
   { "query": "we want to drop Renovate, replace it with something built into GitHub", "should_trigger": true },
   { "query": "this new repo has no dependency update setup yet, please add one", "should_trigger": true },
-  { "query": "check whether the versions pinned in .tool-versions and .nvmrc are behind and open an issue weekly", "should_trigger": true },
+  { "query": "check whether the versions pinned in .tool-versions and .nvmrc are behind and open an issue monthly", "should_trigger": true },
   { "query": "configure dependabot to group minor and patch updates and ignore typescript 7", "should_trigger": true },
   { "query": "merge the open dependabot PR #42 after CI passes", "should_trigger": false },
   { "query": "upgrade react from 18 to 19 and fix the breaking changes", "should_trigger": false },
