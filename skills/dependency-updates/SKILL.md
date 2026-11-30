@@ -8,7 +8,7 @@ description: "Set up automated dependency update checks for a GitHub repository:
 Two parts, both using only what GitHub provides (no third-party app or account):
 
 1. **Dependabot** (`.github/dependabot.yml`) opens update PRs for package manifests and GitHub Actions.
-2. **A version check** (`scripts/check-versions.mjs`, `.github/version-check.json`, `.github/workflows/version-check.yml`) covers what Dependabot can't read: runtime and CLI pins in `mise.toml`, `.tool-versions`, `.nvmrc`, `.python-version` and `package.json` `engines`. Every Monday it compares them with the newest LTS or release and keeps a single "Outdated versions" issue open while anything needs attention. It closes the issue when everything is current. Runtime upgrades get an issue rather than a PR, because they usually need a person to look at them.
+2. **A version check** (`scripts/check-versions.mjs`, `.github/version-check.json`, `.github/workflows/version-check.yml`) covers what Dependabot can't read: runtime and CLI pins in `mise.toml`, `.tool-versions`, `.nvmrc`, `.python-version` and `package.json` `engines`. On the 1st of each month it compares them with the newest LTS or release and keeps a single "Outdated versions" issue open while anything needs attention. It closes the issue when everything is current. Runtime upgrades get an issue rather than a PR, because they usually need a person to look at them.
 
 Use only the parts the repository needs. A repo with no runtime pins needs only Dependabot. A repo that already has Renovate or Dependabot gets the gaps filled, not a second tool doing the same job.
 
@@ -70,4 +70,5 @@ For a runtime with no source above (Python itself, Go, Terraform), use `github-r
 - **A failed lookup exits 2 and leaves the issue alone.** Never let a network error close the issue as if everything were current.
 - **The issue lookup filters by author `app/github-actions` and an exact title**, so a person's issue with a similar title isn't edited. Changing `TITLE` orphans the old issue.
 - **Dependabot PRs run CI with Dependabot's own secrets, not the repo's Actions secrets.** Steps that need secrets (deploys, previews) fail or skip on them unless those secrets are added under Dependabot secrets.
+- **Keep the schedule monthly.** Weekly runs open too many PRs for a volunteer-run org; a monthly Dependabot run and a monthly version check are enough, and security updates still arrive immediately. Only go weekly if the user asks.
 - **Grouping keeps PR noise down.** One group for minor and patch updates, plus groups for packages that must move together (`@astrojs/*`, `@pulumi/*`). Leave majors as separate PRs so each gets a review.
