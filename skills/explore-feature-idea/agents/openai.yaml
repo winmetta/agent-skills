@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explore Feature Idea"
+  short_description: "Research and discuss a feature idea in chat"
+  default_prompt: "Use $explore-feature-idea to research my idea and explain the options in chat."
