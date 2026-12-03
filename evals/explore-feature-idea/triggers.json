@@ -1,0 +1,34 @@
+[
+  {
+    "query": "I'm thinking about letting users search our book archive by voice. Is that feasible? Research what's out there and walk me through the options.",
+    "should_trigger": true
+  },
+  {
+    "query": "Before we commit, can you look into how passkeys would work for our login and compare them with magic links? Just explain, don't build anything.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is it worth offline-syncing our class schedule with a service worker? Find sources and tell me the tradeoffs.",
+    "should_trigger": true
+  },
+  {
+    "query": "I've heard CRDTs could handle our shared notes feature. Explain how that would work and whether it fits a small volunteer team.",
+    "should_trigger": true
+  },
+  {
+    "query": "Implement voice search in the book archive page.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write an implementation plan for adding passkey login to our app.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain how Python decorators work.",
+    "should_trigger": false
+  },
+  {
+    "query": "Find foundations that might fund our after-school program.",
+    "should_trigger": false
+  }
+]
