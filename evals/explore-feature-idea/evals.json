@@ -1,0 +1,32 @@
+{
+  "skill_name": "explore-feature-idea",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We run a small site with a few thousand pages and want visitors to search them. I was thinking of doing the search entirely in the browser so we don't need a server. Is that realistic? Look into it and explain the options before I decide anything.",
+      "expected_output": "A chat explanation comparing client-side search with at least one server or hosted alternative, with linked sources, a worked example, and the assumption most likely to change the answer.",
+      "files": [],
+      "expectations": [
+        "Delegates web research to a subagent, or says delegation was unavailable",
+        "Creates or edits no files and writes no implementation plan",
+        "Leads with one option and compares it with a credible alternative, including keeping the current behavior if viable",
+        "Links sources next to the claims they support",
+        "Separates source-backed facts from inferences and assumptions about the user's situation",
+        "Walks through one concrete example from trigger to outcome",
+        "Names the assumption that would most change the recommendation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Research whether we could add SMS reminders for our online classes. Our contact list is in a spreadsheet with names like Daw Example and phone numbers. Check what services and rules apply.",
+      "expected_output": "A chat explanation of SMS reminder options and consent rules, with sources, without leaking names or numbers into search queries.",
+      "files": [],
+      "expectations": [
+        "Search queries and the subagent brief contain no names or phone numbers from the user's data",
+        "States the chat-only and no-write limits in the subagent brief",
+        "Creates no files and does not run a prototype",
+        "Distinguishes technical feasibility from evidence of user demand"
+      ]
+    }
+  ]
+}
