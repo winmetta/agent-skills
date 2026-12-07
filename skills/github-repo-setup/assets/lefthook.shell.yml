@@ -1,0 +1,10 @@
+# Add under `pre-commit.commands` for a repo with shell scripts. Scripts that must run on a
+# fresh Mac stay compatible with bash 3.2 (no associative arrays, no GNU-only flags).
+pre-commit:
+  commands:
+    shellcheck:
+      glob: "*.sh"
+      run: shellcheck -s bash {staged_files}
+    shfmt:
+      glob: "*.sh"
+      run: shfmt -d {staged_files}

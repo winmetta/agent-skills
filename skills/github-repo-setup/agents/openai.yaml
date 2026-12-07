@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Repo Setup"
+  short_description: "Set up or audit a GitHub repo, with pros and cons"
+  default_prompt: "Use $github-repo-setup to audit this repo or set up a new one."
