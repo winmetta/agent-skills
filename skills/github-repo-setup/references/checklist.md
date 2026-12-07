@@ -91,9 +91,11 @@ These need files in the repo. The audit script cannot see them; look in the chec
 - Cons: every contributor must run `lefthook install` once and have the tools; slow hooks get bypassed. Keep them under about ten seconds and move slow checks to CI.
 - Alternatives: pre-commit (Python-based, hooks pulled from repos), husky (Node only). Lefthook is one binary and works for any language.
 
-**Check id: `secret-hook`.** `gitleaks git --staged --redact` in the pre-commit hook.
+**Check id: `secret-hook`.** `gitleaks git --staged --redact` in the pre-commit hook, and a history scan in CI.
 
-- Pros: stops a token before it enters history, where deleting it later does not remove it. Cons: needs the binary; occasional false positives need an allowlist. The gitleaks README says it is feature-complete and gets security patches only, with the author moving to a successor tool, so check that before pinning long term.
+- Pros: stops a token before it enters history, where deleting it later does not remove it. Free, one binary, works on private repos with no paid plan.
+- Cons: needs the binary; occasional false positives need an allowlist; a hook can be skipped, so CI is the real check.
+- Gitleaks is the default suggestion. It is in maintenance mode (security patches only) and its author is moving to Betterleaks, which is the likely successor. Maintenance status, sources and the date checked are in [security.md](security.md).
 
 **Check id: `linters`.** The formatter and linter for the repo's languages, in [by-repo-type.md](by-repo-type.md). Prefer checking hooks (`--check`) to hooks that rewrite files, unless the repo's docs say a formatter fixes and re-stages.
 

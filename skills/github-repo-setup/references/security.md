@@ -14,8 +14,20 @@ Read this before suggesting secret scanning, push protection or Dependabot, so t
 - **Private repo, no Secret Protection:** the local `gitleaks git --staged --redact` hook plus a CI scan of the history (`gitleaks git --redact --no-banner`) is the only guard. Pros: free, works anywhere. Cons: a hook can be skipped, so CI is the real check; it finds patterns, not every secret.
 - **Free plan, no rulesets on a private repo:** CI still runs, but nothing forces a PR. Say so; the suggestion is to rely on the team's habit, or consider a plan change, and let the user decide.
 
-## Gitleaks notes
+## Secret scanner: gitleaks is the default
 
-- The README documents the pre-commit framework. `gitleaks git --staged` is what the org's hooks use; confirm it with `gitleaks git --help` on the installed version.
-- The README says gitleaks is feature-complete and gets security patches only, and that the author is moving to a successor. That is not urgent, but pin the version and re-check it each year.
-- A secret that was ever committed stays in history. Deleting the file is not enough: rotate the credential first, then decide whether to rewrite history (a destructive step that needs the user's yes).
+Suggest `gitleaks` for the local hook and the CI history scan unless the repo already uses another scanner. It is free, a single binary, installable with mise, and the commands are the ones in the starter assets: `gitleaks git --staged --redact` in the hook and `gitleaks git --redact --no-banner` in CI. The README documents the pre-commit framework; the `gitleaks git --staged` form above is not shown there, so confirm it with `gitleaks git --help` on the installed version (it was present on 2026-12-06).
+
+**Maintenance status (checked 2026-12-06).** The [gitleaks README](https://github.com/gitleaks/gitleaks) says it is feature complete, that no new features are being merged, and that future releases will be security patches only. It says the author is shifting focus to [Betterleaks](https://github.com/betterleaks/betterleaks). That is maintenance mode: it keeps working and gets security fixes, but will not gain detection rules or sources.
+
+**Betterleaks as the likely successor.** The [Betterleaks README](https://github.com/betterleaks/betterleaks) says it is maintained by the people who made Gitleaks, including the original author. As of 2026-12-06 its latest stable release was v1.10.1, v2 was still at release-candidate stage (its README says package managers and the Docker `latest` tag may still provide v1 until the first stable v2), and v2 has a [migration guide](https://github.com/betterleaks/betterleaks/blob/main/docs/v2_migration.md) because the CLI, config, report format and SDK changed. mise lists both tools. "Likely successor" is an inference from those statements; neither README says gitleaks will be retired or promises drop-in compatibility.
+
+What to tell the user:
+
+- Gitleaks is fine to adopt now. Pin its version in the hooks and CI, and expect no new features.
+- Betterleaks is worth watching. Suggest moving once v2 is stable and the migration guide shows nothing the repo relies on (custom `.gitleaks.toml` rules, report format) breaks. Until then, switching costs time and may track release-candidate software.
+- Re-check both projects about once a year, or when a scanner misses a secret type the user cares about. Update the date above when you do.
+
+## Secrets already in history
+
+A secret that was ever committed stays in history. Deleting the file is not enough: rotate the credential first, then decide whether to rewrite history (a destructive step that needs the user's yes).
