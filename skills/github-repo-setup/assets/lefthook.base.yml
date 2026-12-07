@@ -1,0 +1,21 @@
+# Base hooks for any repo, run by lefthook (https://lefthook.dev). Install them once per clone:
+#   lefthook install
+# Combine with the lefthook.<type>.yml files for the repo's languages, keep only the commands
+# whose tools the repo pins, and run the same checks in CI (see ci-checks.yml).
+# Keep hooks fast (about ten seconds at most): slow checks belong in CI or `just check`.
+
+pre-commit:
+  parallel: true
+  commands:
+    # Block commits that contain secrets (tokens, keys, passwords).
+    gitleaks:
+      run: gitleaks git --staged --redact
+
+# Commit messages follow Conventional Commits: <type>(<optional scope>): <description>
+commit-msg:
+  skip:
+    - merge
+    - rebase
+  commands:
+    conventional-commits:
+      run: scripts/conventional-commit.sh {1}

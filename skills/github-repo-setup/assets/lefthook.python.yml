@@ -1,0 +1,10 @@
+# Add under `pre-commit.commands` for a Python repo. Run the tools from the project's
+# environment (for example `uv run ruff ...`) so they match the pinned versions.
+pre-commit:
+  commands:
+    ruff-lint:
+      glob: "*.py"
+      run: ruff check {staged_files}
+    ruff-format:
+      glob: "*.py"
+      run: ruff format --check {staged_files}

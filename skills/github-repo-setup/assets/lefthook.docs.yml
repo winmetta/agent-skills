@@ -1,0 +1,14 @@
+# Add under `pre-commit.commands` for a repo with Markdown. Rules live in .markdownlint.json
+# (see markdownlint.json: it switches off line length, which is noisy for prose).
+pre-commit:
+  commands:
+    markdownlint:
+      glob: "*.md"
+      run: markdownlint-cli2 {staged_files}
+    prettier-md:
+      glob: "*.md"
+      run: prettier --check {staged_files}
+    # For repos with GitHub Actions workflows:
+    actionlint:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: actionlint {staged_files}

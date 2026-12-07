@@ -1,0 +1,47 @@
+# Task runner for this repo (https://just.systems). Run `just` with no arguments to list every
+# recipe. Recipes wrap the repo's own commands, so those still work without `just`, and they run
+# from the repo root.
+#
+# Deliberately NOT here: anything that changes live systems (deploys, cloud writes, DNS, email).
+# Adapt: replace the commands below with the repo's own, delete the recipes it has no use for.
+
+set quiet
+
+# Show this help (the default when you type `just`). Runs nothing else.
+[private]
+default:
+    echo "$(basename "$PWD"): common tasks"
+    echo
+    echo "Usage: just <recipe> [args]"
+    echo "       just --show <recipe>   Show what a recipe runs"
+    echo
+    just --list --unsorted --list-heading '' --list-prefix '  '
+
+# ---------------------------------------------------------------- Setup
+
+# Install locked dependencies and the git hooks. Safe to re-run. (Replace `npm ci` for other languages.)
+[group('setup')]
+install:
+    npm ci
+    lefthook install
+
+# ---------------------------------------------------------------- Quality
+
+# Run everything CI runs, in CI's order.
+[group('quality')]
+check: lint test secrets
+
+# Run the formatters and linters on every file, without changing anything.
+[group('quality')]
+lint:
+    lefthook run pre-commit --all-files
+
+# Run the tests.
+[group('quality')]
+test:
+    npm test
+
+# Scan the working tree for secrets with gitleaks.
+[group('quality')]
+secrets:
+    gitleaks dir --redact

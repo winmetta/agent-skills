@@ -1,0 +1,12 @@
+# Add under `pre-commit.commands` for a Node or TypeScript repo. Use the repo's own pinned
+# versions (devDependencies), so `npx` runs what CI runs. Check-only hooks never rewrite files.
+pre-commit:
+  commands:
+    prettier:
+      glob: "*.{js,jsx,ts,tsx,json,css,md,yml,yaml}"
+      run: npx prettier --check {staged_files}
+    eslint:
+      glob: "*.{js,jsx,ts,tsx}"
+      run: npx eslint --no-fix {staged_files}
+    # A type check needs the whole project, so keep it for CI or `just check`:
+    #   npx tsc --noEmit

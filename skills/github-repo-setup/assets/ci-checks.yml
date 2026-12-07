@@ -1,0 +1,61 @@
+name: CI
+
+# The same checks as the local git hooks (lefthook.yml), so a skipped hook or a contributor who
+# never ran `lefthook install` cannot get past them. The job is called "checks" because the
+# branch ruleset (ruleset.json) requires a status check with that name: add this workflow and
+# let it run once BEFORE turning the ruleset on, or every pull request is blocked.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # gitleaks scans the history, and the commit check reads the PR's commits.
+          fetch-depth: 0
+      # Pin every third-party action to the full commit SHA of its latest release, with the
+      # version in a comment. Look both up when you write this file, do not copy old values:
+      #   gh api repos/<owner>/<action>/releases/latest --jq .tag_name
+      #   gh api repos/<owner>/<action>/git/ref/tags/<tag> --jq .object.sha
+      - name: Install the check tools
+        uses: jdx/mise-action@<FULL_COMMIT_SHA> # <VERSION>
+        with:
+          # Pin the same versions the hooks use. Look each one up (mise latest <tool>).
+          # Keep only the tools this repo's hooks run.
+          mise_toml: |
+            [tools]
+            gitleaks = "<VERSION>"
+            lefthook = "<VERSION>"
+      - name: Run the pre-commit checks on every file
+        run: lefthook run pre-commit --all-files
+      # The hook only scans what is staged, so scan the whole history here.
+      - name: Scan the git history for secrets
+        run: gitleaks git --redact --no-banner
+      # The PR title becomes the commit subject when the PR is squash-merged.
+      - name: PR title follows Conventional Commits
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: scripts/conventional-commit.sh -s "$PR_TITLE"
+      - name: Commit messages follow Conventional Commits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git log --format=%s "$BASE_SHA..$HEAD_SHA" | while IFS= read -r subject; do
+            scripts/conventional-commit.sh -s "$subject"
+          done
