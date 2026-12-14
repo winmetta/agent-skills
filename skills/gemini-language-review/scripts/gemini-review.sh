@@ -85,29 +85,36 @@ main() {
     while [ $# -gt 0 ]; do
         case $1 in
         --model)
-            model=${2:?--model needs a value}; shift 2
+            model=${2:?--model needs a value}
+            shift 2
             ;;
         --effort)
-            effort=${2:?--effort needs a value}; shift 2
+            effort=${2:?--effort needs a value}
+            shift 2
             ;;
         --language)
-            language=${2:?--language needs a value}; shift 2
+            language=${2:?--language needs a value}
+            shift 2
             ;;
         --context)
-            context=${2:?--context needs a value}; shift 2
+            context=${2:?--context needs a value}
+            shift 2
             ;;
         -h | --help)
-            usage; exit 0
+            usage
+            exit 0
             ;;
         -)
-            files+=("-"); shift
+            files+=("-")
+            shift
             ;;
         -*)
             usage
             die 2 "unknown option: $1"
             ;;
         *)
-            files+=("$1"); shift
+            files+=("$1")
+            shift
             ;;
         esac
     done
