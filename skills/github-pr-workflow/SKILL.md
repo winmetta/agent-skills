@@ -24,11 +24,12 @@ If the user asks to review before commit, before merge, or both (for example "le
 
 ## Companion skills
 
-This workflow orchestrates three companion skills (install them from the same catalog if missing, or refresh old copies):
+This workflow orchestrates these companion skills (install them from the same catalog if missing, or refresh old copies):
 
 - **`local-change-review`** — pre-commit review ("Before a commit" loop).
 - **`pr-description`** — PR title and structured description.
 - **`local-pr-review`** — bot-posted PR review ("Fix the findings until the bot approves" loop).
+- **`gemini-language-review`** — Gemini review of added or changed non-English text (step 2.4), only when the PR has such text.
 
 ## Terms
 
@@ -102,8 +103,9 @@ Then:
 1. Follow the repo's `AGENTS.md` / `CONTRIBUTING.md` for code conventions, linters, tests, hooks and branch names (default: `<type>/<short-description>` using a Conventional Commits type such as `feat`, `fix`, `chore`, `ci`, `test`, `docs`, `refactor`).
 2. Make the change and run the repo's local checks (lint, typecheck, tests, build).
 3. Run the **`local-change-review`** skill ("Before a commit" steps) on the changes, fix every finding and review again until clean.
-4. **Commit gate:** if the mode is **auto commit** (default, or auto commit only), commit once the review is clean, the change is unambiguous, and no requirement clarification is needed from the user. If the user asked to review before committing (auto merge only, or no auto commit/merge), or if requirements are unclear or could be read two ways, present the diff summary and wait for the user's explicit confirmation before running `git commit`.
-5. Write commit messages in [Conventional Commits](https://www.conventionalcommits.org/) format: `<type>(<optional scope>): <description>` (imperative, e.g. `fix(auth): refresh expired session token`).
+4. **Language review** (only when the PR adds or changes non-English text, such as Burmese UI strings, locale or message files or translated docs, unless the repo's rules say otherwise): run the **`gemini-language-review`** skill on the new or changed text before committing, check each finding yourself, and fix what holds up. Do not wait for a native speaker: reader feedback on the live site covers that later. If the review cannot run (`agy` missing, signed out, out of quota or failing), stop and ask the user as that skill says, and if they skip it, say so under "Not included / follow-ups" in the PR description. Never describe unreviewed text as reviewed.
+5. **Commit gate:** if the mode is **auto commit** (default, or auto commit only), commit once the review is clean, the change is unambiguous, and no requirement clarification is needed from the user. If the user asked to review before committing (auto merge only, or no auto commit/merge), or if requirements are unclear or could be read two ways, present the diff summary and wait for the user's explicit confirmation before running `git commit`.
+6. Write commit messages in [Conventional Commits](https://www.conventionalcommits.org/) format: `<type>(<optional scope>): <description>` (imperative, e.g. `fix(auth): refresh expired session token`).
 
 ## 3. Push and open (or update) the pull request
 
