@@ -22,19 +22,6 @@ Default mode is **auto commit and auto merge** (end-to-end autonomous). The user
 
 If the user asks to review before commit, before merge, or both (for example "let me review before committing", "open the PR but don't merge", or "no auto commit/merge"), pause at the requested gate and wait for explicit confirmation before running `git commit` or `gh pr merge`. Fix-up commits that address `local-pr-review` bot findings on an open PR follow the same commit gate when the user asked to review every commit; otherwise they proceed automatically.
 
-## Automation modes
-
-Default mode is **auto commit and auto merge** (end-to-end autonomous). The user may choose any of four modes for a task, or ask to review before committing and/or before merging:
-
-| Mode                                   | Before `git commit`                                                                             | Before `gh pr merge`                                                                                          |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Auto commit & auto merge** (default) | Commit automatically after clean `local-change-review`.                                         | Merge automatically once CI, bot 👍 and all gates pass.                                                       |
-| **Auto commit only**                   | Commit automatically after clean `local-change-review`.                                         | Stop once CI and bot 👍 pass; ask the user to review and confirm the merge.                                   |
-| **Auto merge only**                    | Run `local-change-review`, then stop and ask the user to review changes and confirm committing. | After commit confirmation, push, run `local-pr-review` until 👍, and merge automatically once all gates pass. |
-| **No auto commit or merge**            | Run `local-change-review`, then stop and ask the user to review changes and confirm committing. | Stop once CI and bot 👍 pass; ask the user to review and confirm the merge.                                   |
-
-If the user asks to review before commit, before merge, or both (for example "let me review before committing", "open the PR but don't merge", or "no auto commit/merge"), pause at the requested gate and wait for explicit confirmation before running `git commit` or `gh pr merge`. Fix-up commits that address `local-pr-review` bot findings on an open PR follow the same commit gate when the user asked to review every commit; otherwise they proceed automatically.
-
 ## Companion skills
 
 This workflow orchestrates three companion skills (install them from the same catalog if missing, or refresh old copies):
