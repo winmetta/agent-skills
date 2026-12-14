@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub PR Workflow"
+  short_description: "End-to-end branch, review, GitHub PR, merge & cleanup"
+  default_prompt: "Use $github-pr-workflow to make this change, review it, open and merge the PR, and clean up."
