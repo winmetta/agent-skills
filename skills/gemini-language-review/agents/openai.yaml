@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gemini Language Review"
+  short_description: "Review Burmese and other non-English text with Gemini"
+  default_prompt: "Use $gemini-language-review to review this Burmese text with Gemini."
