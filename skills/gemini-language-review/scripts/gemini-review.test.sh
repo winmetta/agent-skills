@@ -32,13 +32,15 @@ run_case() {
 # no agy at all -> 10
 run_case "missing agy" 10 "$tmp/in.txt"
 
-# healthy agy -> 0, prints the answer, uses the mid-tier default model and medium effort
+# healthy agy -> 0, prints the answer, uses the mid-tier default model and no --effort
 fake_agy 'if [ "$1" = usage ]; then printf "Gemini Models\tWeekly Limit Remaining\t90%%\tx\n"; exit 0; fi
 printf "%s\n" "$*" >"'"$tmp"'/args"; echo "No problems found."'
 run_case "ok" 0 "$tmp/in.txt"
 grep -q "No problems found" "$tmp/out" || fail "ok: answer not printed"
-grep -q -- "--model gemini-4-carbon-medium" "$tmp/args" || fail "ok: default model not used"
-grep -q -- "--effort medium" "$tmp/args" || fail "ok: default effort not used"
+grep -q -- "--model gemini-4-hydrogen-medium" "$tmp/args" || fail "ok: default model not used"
+! grep -q -- "--effort" "$tmp/args" || fail "ok: --effort passed by default"
+run_case "explicit effort" 0 --effort high "$tmp/in.txt"
+grep -q -- "--effort high" "$tmp/args" || fail "effort: not passed when set"
 run_case "model override" 0 --model gemini-4-hydrogen-low "$tmp/in.txt"
 grep -q -- "--model gemini-4-hydrogen-low" "$tmp/args" || fail "override: model not passed"
 

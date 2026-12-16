@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Review non-English text with the Antigravity CLI (agy) on a mid-tier Gemini model at medium reasoning.
+# Review non-English text with the Antigravity CLI (agy) on a mid-tier Gemini model at medium reasoning
+# (the level is part of the model name, so --effort is not passed unless you set it).
 #
 # Usage: gemini-review.sh [--model MODEL] [--effort LEVEL] [--language NAME] [--context TEXT] FILE...
 #        gemini-review.sh [options] -        (read the text from stdin)
@@ -13,15 +14,16 @@
 #   12 quota or credit is used up, or the request was rate limited
 #   13 the model name is not available (run `agy models`)
 #   14 any other agy failure, or an empty answer
-# Environment: GEMINI_REVIEW_MODEL (default gemini-4-carbon-medium), GEMINI_REVIEW_EFFORT (default medium),
+# Environment: GEMINI_REVIEW_MODEL (default gemini-4-hydrogen-medium), GEMINI_REVIEW_EFFORT (default unset:
+# agy rejects --effort for models whose name already carries the level),
 # GEMINI_REVIEW_TIMEOUT (default 300s). Needs bash 3.2+ and agy. Sends the text to Google's Gemini service.
 set -euo pipefail
 
-DEFAULT_MODEL="gemini-4-carbon-medium"
+DEFAULT_MODEL="gemini-4-hydrogen-medium"
 CLEANUP_PATHS=""
 
 usage() {
-    sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//' >&2
+    sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//' >&2
 }
 
 die() {
@@ -77,7 +79,7 @@ PROMPT
 
 main() {
     local model=${GEMINI_REVIEW_MODEL:-$DEFAULT_MODEL}
-    local effort=${GEMINI_REVIEW_EFFORT:-medium}
+    local effort=${GEMINI_REVIEW_EFFORT:-}
     local timeout=${GEMINI_REVIEW_TIMEOUT:-300s}
     local language="Burmese (Myanmar, Unicode)" context=""
     local files=()
@@ -147,7 +149,7 @@ main() {
     errfile="$workdir.err"
     CLEANUP_PATHS="$workdir $errfile"
     trap 'rm -rf $CLEANUP_PATHS' EXIT
-    out=$(cd "$workdir" && agy --print "$prompt" --model "$model" --effort "$effort" \
+    out=$(cd "$workdir" && agy --print "$prompt" --model "$model" ${effort:+--effort "$effort"} \
         --output-format text --disable-slash-commands --print-timeout "$timeout" 2>"$errfile") || status=$?
     err="$(cat "$errfile") $out"
 
