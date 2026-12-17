@@ -135,6 +135,8 @@ Check that **all** of these hold before merging:
 - the scope is unambiguous and no user clarification is needed;
 - no higher-priority approval rule blocks merging (production systems, cloud writes, repository settings/rulesets, published releases).
 
+An authorized merge also authorizes the automatic production deployment it triggers, provided all gates above hold; do not ask again for that deployment. Other production changes, cloud writes, repository settings/rulesets and published releases still need explicit approval for each change.
+
 - **Auto merge modes** (default, or auto merge only): merge automatically once all checks above hold.
 - **Manual merge modes** (auto commit only, or no auto commit/merge, or whenever the user asked to review before merging): report the PR link, CI status and bot 👍, and wait for the user's explicit confirmation before merging.
 
