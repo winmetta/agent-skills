@@ -68,6 +68,8 @@ Use **Tall `ါ` (`U+102B`)** to prevent visual ambiguity with the base letter `
 - **Always use `ါ` after:** `ခ`, `ဂ`, `င`, `ဒ`, `ပ`, `ဝ` (e.g., `ပါရမီ`, `ဒါန`, `သင်္ခါရ`, `မဖြစ်ပါ`).
 - **Exception:** When these consonants carry a medial or stacked subscript that alters their right-side profile, use standard `ာ` (`U+102C`) (e.g., `ပွား`, `ခွာ`). All other consonants (for example `က`, `မ`, `လ`) take `ာ` (e.g., `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`).
 
+- **`ကာ`, not `ကါ`, is the normal spelling** (added 2026-12-18). `က` takes the standard `ာ` (`U+102B` is wrong here; use `U+102C`). `က` + `ါ` is a valid character sequence and is fine in a typing drill that practises the `ါ` key, but never write it as ordinary text or in a word. Tall `ါ` belongs after consonants whose right side is open or round (the core set is `ခ ဂ င ဒ ပ ဝ`: `ခါ`, `ဂါ`, `ငါ`, `ဒါ`, `ပါ`, `ဝါ`; `ဃါ` is a rare extra in loanwords, not part of the rule), so the sign does not crowd the letter.
+
 ### D. Niggahīta (`ံ` `U+1036`) vs. Final Nasals (`န်` / `မ်`)
 
 - In **pure Pāḷi** words/verses, use `ံ` (`U+1036`) for word-final _-ṃ_ (e.g., `ဗုဒ္ဓံ`, `ဓမ္မံ`, `သံဃံ`, `သရဏံ ဂစ္ဆာမိ`).
