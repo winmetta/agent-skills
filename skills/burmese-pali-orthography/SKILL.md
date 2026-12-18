@@ -19,7 +19,7 @@ Every Myanmar syllable MUST follow this exact code-point sequence:
    - Wa-hswe `ွ` (`U+103D`)
    - Ha-hto `ှ` (`U+103E`)
 4. **Front Vowel (E-vowel)**: `ေ` (`U+1031`), stored AFTER consonant/medials, even though it renders visually to the left
-5. **Upper/Lower Vowels**:
+5. **Upper/Lower Vowels** (upper before lower, so `ို` is `ိ` `U+102D` + `ု` `U+102F`, as in `ကို`):
    - Upper: `ိ` (`U+102D`), `ီ` (`U+102E`), `ဲ` (`U+1032`)
    - Lower: `ု` (`U+102F`), `ူ` (`U+1030`)
 6. **Anusvara / Niggahīta**: `ံ` (`U+1036`)
@@ -28,6 +28,13 @@ Every Myanmar syllable MUST follow this exact code-point sequence:
 9. **Tone Marks** (must appear last in the syllable):
    - Aukmyit (creaky tone): `့` (`U+1037`)
    - Visarga (heavy tone): `း` (`U+1038`)
+
+Also:
+
+- **Kinzi** (`င` + `်` + `္`) is stored **before** the consonant it sits over, so it comes before step 1 of that syllable (see 2B).
+- **Vowel + Asat with no final consonant** is allowed: `တော်` is `တ` + `ေ` + `ာ` + `်`.
+- **Asat before aukmyit (Win Metta rule):** store `်` (`U+103A`) before `့` (`U+1037`), the order keyboards type and renderers expect (`င့်` is `င` + `်` + `့`). Strict Unicode NFC would swap them (combining classes: `U+1037` = 7, `U+103A` = 9), so do not run NFC over text where this order matters, and do not "correct" it to `U+1037` + `U+103A`.
+- **Not yet checked against UTN #11 (open):** a review suggested the right vowel (`ာ` `ါ`, step 7) is stored before anusvara (`ံ`, step 6). Words with both are rare. Check Unicode Technical Note #11 before relying on either order.
 
 ### Critical Ordering Examples
 
@@ -45,7 +52,7 @@ Use **Virama** (`္` `U+1039`), NOT Asat (`်` `U+103A`), to stack a consonant
 
 - **Geminates (doubled consonants):** `က္က` (kka), `စ္စ` (cca), `တ္တ` (tta), `ဒ္ဒ` (dda), `န္န` (nna), `ပ္ပ` (ppa), `ဗ္ဗ` (bba), `မ္မ` (mma), `လ္လ` (lla), `ဿ` (`U+103F`, ssa).
 - **Aspirated clusters:** `က္ခ` (kkha), `ဂ္ဃ` (ggha), `စ္ဆ` (ccha), `ဇ္ဈ` (jjha), `ဋ္ဌ` (ṭṭha), `ဍ္ဎ` (ḍḍha), `တ္ထ` (ttha), `ဒ္ဓ` (ddha), `ပ္ဖ` (ppha), `ဗ္ဘ` (bbha).
-- **Nasal + Stop clusters:** `င်္ဂ` (ṅga), `ဉ္စ` (ñca), `ဉ္ဇ` (ñja), `ဏ္ဍ` (ṇḍa), `န္တ` (nta), `န္ဒ` (nda), `မ္ပ` (mpa), `မ္ဗ` (mba).
+- **Nasal + Stop clusters** (the `င` cluster, ṅga, is a Kinzi: see 2B): `ဉ္စ` (ñca), `ဉ္ဇ` (ñja), `ဏ္ဍ` (ṇḍa), `န္တ` (nta), `န္ဒ` (nda), `မ္ပ` (mpa), `မ္ဗ` (mba).
 - **Special Pāḷi Ligatures:**
   - `ဉာ` (`U+1009` + `U+102C`) for _ñā_ (as in `ဉာဏ်`). Words such as `ပညာ` and `ဝိညာဏ်` use `ည` (`U+100A`), not `ဉ`.
   - `ဋ္ဌ` (`U+100B` + `U+1039` + `U+100C`) for _ṭṭha_ (as in `ကမ္မဋ္ဌာန်း`).
@@ -57,7 +64,7 @@ When nasal `င` (`U+1004`) precedes another consonant in Pāḷi (e.g., _Saṅg
 
 - **Exact code-point sequence:** `င` (`U+1004`) + **Asat** `်` (`U+103A`) + **Virama** `္` (`U+1039`) + `[Following Consonant]`
 - **Examples:**
-  - _Saṅgha_: `သ` + `င` + `်` + `္` + `ဃ` → **သင်္ဃ**
+  - _Saṅgha_: `သ` + `င` + `်` + `္` + `ဃ` → **သင်္ဃ** (this Kinzi spelling is also used; the niggahīta spelling `သံဃ` / `သံဃာ` of 2D is the other. Both are valid, keep whichever the source uses)
   - _Maṅgala_: `မ` + `င` + `်` + `္` + `ဂ` + `လ` + `ာ` → **မင်္ဂလာ**
   - _Saṅkhāra_: `သ` + `င` + `်` + `္` + `ခ` + `ါ` + `ရ` → **သင်္ခါရ**
 
@@ -68,7 +75,7 @@ Use **Tall `ါ` (`U+102B`)** to prevent visual ambiguity with the base letter `
 - **Always use `ါ` after:** `ခ`, `ဂ`, `င`, `ဒ`, `ပ`, `ဝ` (e.g., `ပါရမီ`, `ဒါန`, `သင်္ခါရ`, `မဖြစ်ပါ`).
 - **Exception:** When these consonants carry a medial or stacked subscript that alters their right-side profile, use standard `ာ` (`U+102C`) (e.g., `ပွား`, `ခွာ`). All other consonants (for example `က`, `မ`, `လ`) take `ာ` (e.g., `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`).
 
-- **`ကာ`, not `ကါ`, is the normal spelling** (added 2026-12-18). `က` takes the standard `ာ` (`U+102B` is wrong here; use `U+102C`). `က` + `ါ` is a valid character sequence and is fine in a typing drill that practises the `ါ` key, but never write it as ordinary text or in a word. Tall `ါ` belongs after consonants whose right side is open or round (the core set is `ခ ဂ င ဒ ပ ဝ`: `ခါ`, `ဂါ`, `ငါ`, `ဒါ`, `ပါ`, `ဝါ`; `ဃါ` is a rare extra in loanwords, not part of the rule), so the sign does not crowd the letter.
+- **`ကာ`, not `ကါ`, is the normal spelling** (added 2026-12-18). `က` + `ါ` is a valid sequence and fine in a typing drill that practises the `ါ` key, but never write it in ordinary text or a word. The core set that takes tall `ါ` is `ခ ဂ င ဒ ပ ဝ` (`ခါ`, `ဂါ`, `ငါ`, `ဒါ`, `ပါ`, `ဝါ`); `ဃါ` is a rare extra in loanwords, not part of the rule.
 
 ### D. Niggahīta (`ံ` `U+1036`) vs. Final Nasals (`န်` / `မ်`)
 
@@ -93,7 +100,7 @@ Use **Tall `ါ` (`U+102B`)** to prevent visual ambiguity with the base letter `
 1. **Never place `ေ` (`U+1031`) before the base consonant** (e.g., `ေမတ္တာ` typed visually instead of `မေတ္တာ`).
 2. **Never use Asat (`်` `U+103A`) alone to stack consonants** (use Virama `္` `U+1039`).
 3. **Never write Kinzi without both Asat and Virama** (`င` + `်` + `္`).
-4. **Never output Zawgyi-specific encodings**: visually reordered text (E-vowel typed before the consonant), and the legacy glyph code points in `U+1060`–`U+1097` that Zawgyi uses for stacked or width-variant forms. `U+103B` (Ya-pin) is a standard Unicode medial, so keep using it.
+4. **Never output Zawgyi-specific encodings**: visually reordered text (E-vowel typed before the consonant), and the code points in `U+1060`–`U+1097`, which are real characters of other Myanmar-script languages (Karen, Shan and others) that Zawgyi repurposes for Burmese stacked or width-variant forms. `U+103B` (Ya-pin) is a standard Unicode medial, so keep using it.
 5. **Never confuse `ဉ` (`U+1009`, nya-galay) with `ဥ` (`U+1025`, independent vowel u)**: for example, write `ဥပေက္ခာ` (with `ဥ`) and `ဉာဏ်` / `ပညာ` (with `ဉ` / `ည`).
 
 ---
