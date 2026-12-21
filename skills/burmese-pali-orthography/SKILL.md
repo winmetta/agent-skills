@@ -70,12 +70,14 @@ When nasal `င` (`U+1004`) precedes another consonant in Pāḷi (e.g., _Saṅg
 
 ### C. Tall `ါ` (`U+102B`) vs. Standard `ာ` (`U+102C`)
 
-Use **Tall `ါ` (`U+102B`)** to prevent visual ambiguity with the base letter `ဝ` (`wa`) after round or open-right consonants:
+The two signs are the same vowel sound. The choice is only spelling, for readability: the short `ာ` joined to the round letters `ခ ဂ င ဒ ပ ဝ` is hard to read, so they take the tall `ါ`.
 
-- **Always use `ါ` after:** `ခ`, `ဂ`, `င`, `ဒ`, `ပ`, `ဝ` (e.g., `ပါရမီ`, `ဒါန`, `သင်္ခါရ`, `မဖြစ်ပါ`).
-- **Exception:** When these consonants carry a medial or stacked subscript that alters their right-side profile, use standard `ာ` (`U+102C`) (e.g., `ပွား`, `ခွာ`). All other consonants (for example `က`, `မ`, `လ`) take `ာ` (e.g., `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`).
-
-- **`ကာ`, not `ကါ`, is the normal spelling** (added 2026-12-18). `က` + `ါ` is a valid sequence and fine in a typing drill that practises the `ါ` key, but never write it in ordinary text or a word. The core set that takes tall `ါ` is `ခ ဂ င ဒ ပ ဝ` (`ခါ`, `ဂါ`, `ငါ`, `ဒါ`, `ပါ`, `ဝါ`); `ဃါ` is a rare extra in loanwords, not part of the rule.
+- **Tall `ါ` after a base `ခ ဂ င ဒ ပ ဝ` with no medial**, also when `ေ` comes before it: `ခါ ဂါ ငါ ဒါ ပါ ဝါ`, `ခေါ် ဒေါ် ပေါင်း`, and in words such as `ပါရမီ`, `ဒါန`, `မဖြစ်ပါ`.
+- **Short `ာ` when any medial is attached** (`ျ ြ ွ ှ`, the ha-hto `ှ` included), also with `ေ`: `ချာ ခြာ ခွာ ပျာ ပြာ ဖွာ`, `ချော ခြောက် ပျော် ပြော နှောက်`, `ငှာ`, `ပွား`.
+- **Short `ာ` after every other consonant**: `တာ ကာ အာ မာ`, `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`.
+- **`ကာ`, not `ကါ`, is the normal spelling** (added 2026-12-18). `က` + `ါ` is a valid sequence and fine in a typing drill that practises the `ါ` key, but never write it in ordinary text or a word.
+- **`ဓ` is not in the tall set.** A plain `ဓ` takes the short `ာ` (`ဓာတ်`, `ဓာတု`): in the English–Myanmar dictionary data and the Pāḷi–Myanmar dictionaries it is followed by `ာ` about 2,500 times and never by `ါ` (checked 2026-12-20). Do not add it to the rule.
+- **After a stack (virama `္`) the rule is open. Do not apply either form as settled.** What is checked so far comes from one volume of the printed Sixth Synod books (a machine reading of about 363 lines, not human-checked): the print writes a plain `ဒ` tall (`ဒါ`, 55 of 55) and the stack `က္ခ` short (`သိက္ခာ`, 15 of 15), the opposite of the VRI and CST text, whose Myanmar script is generated from a Devanagari master and is not a reliable reference for printed spelling. The stacks `ပ္ပ` and the kinzi `င်္ခ` are tall in both, and `တ္တ န္န စ္စ ဇ္ဇ သ္မ ဗ္ဘ ဇ္ဈ စ္ဆ န္တ` are short in both. Plain `င` and the stack `ဒ္ဓ` have no samples. Keep whatever spelling the source text uses, and ask when you have to choose. An earlier version of this section called the stack an exception to the rule; that was not verified.
 
 ### D. Niggahīta (`ံ` `U+1036`) vs. Final Nasals (`န်` / `မ်`)
 
@@ -107,4 +109,4 @@ Use **Tall `ါ` (`U+102B`)** to prevent visual ambiguity with the base letter `
 
 ## Sources
 
-Checked 2026-11-26. The code points and the storage order follow the Unicode Standard's Myanmar block (`U+1000`–`U+109F`). The tall-aa, niggahīta and Pāḷi spelling rules are Win Metta's house conventions, supplied by the team and not yet reviewed by a native Burmese reader. When a rule here conflicts with the Unicode chart, follow the chart and report the conflict.
+Checked 2026-11-26; the tall-aa rule in section 2C was rechecked on 2026-12-20. The code points and the storage order follow the Unicode Standard's Myanmar block (`U+1000`–`U+109F`). The tall-aa, niggahīta and Pāḷi spelling rules are Win Metta's house conventions, supplied by the team and not yet reviewed by a native Burmese reader. When a rule here conflicts with the Unicode chart, follow the chart and report the conflict.
