@@ -70,17 +70,19 @@ When nasal `င` (`U+1004`) precedes another consonant in Pāḷi (e.g., _Saṅg
 
 ### C. Tall `ါ` (`U+102B`) vs. Standard `ာ` (`U+102C`)
 
-The two signs are the same vowel sound. The choice is only spelling, for readability: the short `ာ` joined to the round letters `ခ ဂ င ဒ ပ ဝ` is hard to read, so they take the tall `ါ`.
+The two signs are the same vowel sound. The choice is only spelling, for readability: the short `ာ` joined to the round letters `ခ ဂ င ဒ ပ ဝ` is hard to read, so they take the tall `ါ`. With `ေ` the pair is `ေါ` (tall) and `ော` (short). The rule was decided by the Win Metta Tech Lead on 2026-12-20 and 2026-12-21, following the printed Sixth Synod books (a machine reading of the KBRL and DhammaDownload scans plus the Tech Lead's own look), not VRI or CST text. VRI's Myanmar script is generated from a Devanagari master and is not a reliable reference for printed spelling. The evidence table is in `winmetta-myanmar-ocr/docs/analyses/2026-12-21-aa-tall-short/`.
 
-- **Tall `ါ` after a base `ခ ဂ င ဒ ပ ဝ` with no medial**, also when `ေ` comes before it: `ခါ ဂါ ငါ ဒါ ပါ ဝါ`, `ခေါ် ဒေါ် ပေါင်း`, and in words such as `ပါရမီ`, `ဒါန`, `မဖြစ်ပါ`.
-- **Short `ာ` when any medial is attached** (`ျ ြ ွ ှ`, the ha-hto `ှ` included), also with `ေ`: `ချာ ခြာ ခွာ ပျာ ပြာ ဖွာ`, `ချော ခြောက် ပျော် ပြော နှောက်`, `ငှာ`, `ပွား`.
-- **Short `ာ` after every other consonant**: `တာ ကာ အာ မာ`, `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`.
-- **`ကာ`, not `ကါ`, is the normal spelling**. `က` + `ါ` is a valid sequence and fine in a typing drill that practises the `ါ` key, but never write it in ordinary text or a word.
-- **`ဓ` is not in the tall set.** A plain `ဓ` takes the short `ာ` (`ဓာတ်`, `ဓာတု`): in the English–Myanmar dictionary data and the Pāḷi–Myanmar dictionaries it is followed by `ာ` about 2,500 times and by `ါ` in none of the plain cases found (checked 2026-12-20; `ဓါ` appears only after the stack `ဒ္ဓ`). Do not add it to the rule.
-- **Decided (2026-12-20, Win Metta Tech Lead, with print evidence):** a plain `ဒ` takes the tall `ါ` (`ဒါ`, `ဒေါ်`), and the stack `က္ခ` takes the short `ာ` (`သိက္ခာ`). Write `သိက္ခာ`, not `သိက္ခါ`. Modern Myanmar-script text on tipitakapali.org agrees (`ဗျာပါဒါနံ`, `သိက္ခာ`), as does the printed Sixth Synod sample below. VRI and CST text writes the opposite in both cases; its Myanmar script is generated from a Devanagari master, so it is not a reliable reference for printed spelling.
-- **After any other stack (virama `္`) the rule is open.** Do not normalise tall against short there. Keep the spelling the source text uses, and ask when you have to choose. An earlier version of this section called every stack an exception to the rule; that was not verified.
-  - Print evidence (unverified as a general rule): one volume of the printed Sixth Synod books, a machine reading of about 363 lines, not human-checked. Plain `ဒ` is tall (55 of 55) and `က္ခ` is short (15 of 15).
-  - Print and VRI agree on tall `ပ္ပ` and the kinzi `င်္ခ`, and on short `တ္တ န္န စ္စ ဇ္ဇ သ္မ ဗ္ဘ ဇ္ဈ စ္ဆ န္တ`. These are not decisions yet. Plain `င` and the stack `ဒ္ဓ` have no samples.
+- **Tall `ါ` only in these contexts** (each also with `ေ`):
+  - Plain base `ခ ဂ င ဒ ပ ဝ` with no medial: `ခါ ဂါ ငါ ဒါ ပါ ဝါ`, `ခေါ် ဒေါ် ပေါင်း`, and in words such as `ပါရမီ`, `ဒါန`, `မဖြစ်ပါ`.
+  - The pairs `ဒွ ခွ ဝှ`: `ဒွါရ`, `ခွါ`, `ဇိဝှါ`. They are the only medial exceptions (small samples: ဒွ 112 of 235, ခွ 40 of 46, ဝှ 47 of 55; modern dictionary prose writes `ခွ` mostly short, 73 tall against 193 short, and Gemini's language review also called `ခွါ` wrong, so expect pushback and cite the decision).
+  - The stacks `ဒ္ဓ ပ္ပ ဂ္ဂ ဒ္ဒ ပ္ဖ ဂ္ဃ` and the kinzi stacks `င်္ခ င်္ဂ`: `သဒ္ဓါ`, `သဒ္ဒါ`, `သင်္ခါရ`.
+- **Short `ာ` everywhere else:**
+  - Every other medial (`ချာ ခြာ ပျာ ပြာ ဖွာ`, `ချော ခြောက် ပျော် ပြော နှောက်`, `ဒြာ ဂြာ`).
+  - Every other consonant (`တာ ကာ အာ မာ`, `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`), and plain `ဓ` (`ဓာတ်`, `ဓာတု`: never tall in print).
+  - Every other stack, including `က္ခ` (`သိက္ခာ`, not `သိက္ခါ`), `မ္ပ`, `န္ဓ`, `တ္တ န္တ မ္မ ဋ္ဌ ဗ္ဗ စ္ဆ န္န တ္ထ`, and the kinzi stacks `င်္ဃ င်္က`.
+- **`ကာ`, not `ကါ`, is the normal spelling.** `က` + `ါ` is a valid sequence and fine in a typing drill that practises the `ါ` key, but never write it in ordinary text or a word.
+- **Provisional (no print occurrences):** plain `င` is tall (`ငါ`) by the Tech Lead's decision, but it occurs in no root-text volume. `မ္ဓ ယ္ဓ ရ္ဓ` are short by analogy. `ဂ္ဃ` is tall on weak evidence.
+- **Not tested:** `ဈ`, `ဇ္ဈ`, `ဏ္ဏ`, `ဋ္ဋ`, `ဍ္ဍ`, `င်္ချ`. Readings are unanchored and short, but nobody has looked. Keep the spelling the source text uses, and ask when you have to choose.
 
 ### D. Niggahīta (`ံ` `U+1036`) vs. Final Nasals (`န်` / `မ်`)
 
