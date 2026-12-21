@@ -80,6 +80,7 @@ The two signs are the same vowel sound. The choice is only spelling, for readabi
   - Every other medial (`ချာ ခြာ ပျာ ပြာ ဖွာ`, `ချော ခြောက် ပျော် ပြော နှောက်`, `ဒြာ ဂြာ`).
   - Every other consonant (`တာ ကာ အာ မာ`, `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`), and plain `ဓ` (`ဓာတ်`, `ဓာတု`: never tall in print).
   - Every other stack, including `က္ခ` (`သိက္ခာ`, not `သိက္ခါ`), `မ္ပ`, `န္ဓ`, `တ္တ န္တ မ္မ ဋ္ဌ ဗ္ဗ စ္ဆ န္န တ္ထ`, and the kinzi stacks `င်္ဃ င်္က`.
+- **Burmese lexical exception: `အဓိပ္ပာယ်` keeps the short `ာ`** although `ပ္ပ` is tall (decided by the Tech Lead; the dictionary data writes the word both ways, and no Myanmar Language Commission source was checked). In Pāḷi text the rule applies: `အဓိပ္ပါယော`, `သပ္ပါယ`. Burmese can have other lexicalised exceptions to the top-letter rule; `ခွ` is a candidate (Pāḷi print is tall, modern Burmese prose mostly short) but is not decided.
 - **`ကာ`, not `ကါ`, is the normal spelling.** `က` + `ါ` is a valid sequence and fine in a typing drill that practises the `ါ` key, but never write it in ordinary text or a word.
 - **Provisional (no print occurrences):** plain `င` is tall (`ငါ`) by the Tech Lead's decision, but it occurs in no root-text volume. `မ္ဓ ယ္ဓ ရ္ဓ` are short by analogy. `ဂ္ဃ` is tall on weak evidence.
 - **Not tested:** `ဈ`, `ဇ္ဈ`, `ဏ္ဏ`, `ဋ္ဋ`, `ဍ္ဍ`, `င်္ချ`. Readings are unanchored and short, but nobody has looked. Keep the spelling the source text uses, and ask when you have to choose.
