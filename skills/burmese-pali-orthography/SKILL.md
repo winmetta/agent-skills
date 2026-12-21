@@ -77,10 +77,10 @@ The two signs are the same vowel sound. The choice is only spelling, for readabi
 - **Short `ာ` after every other consonant**: `တာ ကာ အာ မာ`, `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`.
 - **`ကာ`, not `ကါ`, is the normal spelling**. `က` + `ါ` is a valid sequence and fine in a typing drill that practises the `ါ` key, but never write it in ordinary text or a word.
 - **`ဓ` is not in the tall set.** A plain `ဓ` takes the short `ာ` (`ဓာတ်`, `ဓာတု`): in the English–Myanmar dictionary data and the Pāḷi–Myanmar dictionaries it is followed by `ာ` about 2,500 times and by `ါ` in none of the plain cases found (checked 2026-12-20; `ဓါ` appears only after the stack `ဒ္ဓ`). Do not add it to the rule.
-- **After a stack (virama `္`) the rule is open.** Do not normalise tall against short there. Keep the spelling the source text uses, and ask when you have to choose. An earlier version of this section called the stack an exception to the rule; that was not verified.
-  - Evidence so far (unverified as a general rule): one volume of the printed Sixth Synod books, a machine reading of about 363 lines, not human-checked. The print writes a plain `ဒ` tall (`ဒါ`, 55 of 55) and the stack `က္ခ` short (`သိက္ခာ`, 15 of 15), the opposite of the VRI and CST text.
-  - VRI and CST Myanmar script is generated from a Devanagari master, so it is not a reliable reference for printed spelling.
-  - Both agree on tall `ပ္ပ` and the kinzi `င်္ခ`, and on short `တ္တ န္န စ္စ ဇ္ဇ သ္မ ဗ္ဘ ဇ္ဈ စ္ဆ န္တ`. Plain `င` and the stack `ဒ္ဓ` have no samples.
+- **Decided (2026-12-20, Win Metta Tech Lead, with print evidence):** a plain `ဒ` takes the tall `ါ` (`ဒါ`, `ဒေါ်`), and the stack `က္ခ` takes the short `ာ` (`သိက္ခာ`). Write `သိက္ခာ`, not `သိက္ခါ`. Modern Myanmar-script text on tipitakapali.org agrees (`ဗျာပါဒါနံ`, `သိက္ခာ`), as does the printed Sixth Synod sample below. VRI and CST text writes the opposite in both cases; its Myanmar script is generated from a Devanagari master, so it is not a reliable reference for printed spelling.
+- **After any other stack (virama `္`) the rule is open.** Do not normalise tall against short there. Keep the spelling the source text uses, and ask when you have to choose. An earlier version of this section called every stack an exception to the rule; that was not verified.
+  - Print evidence (unverified as a general rule): one volume of the printed Sixth Synod books, a machine reading of about 363 lines, not human-checked. Plain `ဒ` is tall (55 of 55) and `က္ခ` is short (15 of 15).
+  - Print and VRI agree on tall `ပ္ပ` and the kinzi `င်္ခ`, and on short `တ္တ န္န စ္စ ဇ္ဇ သ္မ ဗ္ဘ ဇ္ဈ စ္ဆ န္တ`. These are not decisions yet. Plain `င` and the stack `ဒ္ဓ` have no samples.
 
 ### D. Niggahīta (`ံ` `U+1036`) vs. Final Nasals (`န်` / `မ်`)
 
