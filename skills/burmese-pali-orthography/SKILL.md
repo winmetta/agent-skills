@@ -72,18 +72,16 @@ When nasal `င` (`U+1004`) precedes another consonant in Pāḷi (e.g., _Saṅg
 
 The two signs are the same vowel sound. The choice is only spelling, for readability: the short `ာ` joined to the round letters `ခ ဂ င ဒ ပ ဝ` is hard to read, so they take the tall `ါ`. With `ေ` the pair is `ေါ` (tall) and `ော` (short). The rule was decided by Win Metta on 2026-12-20 and 2026-12-21, following the printed Sixth Synod books (a machine reading of the KBRL and DhammaDownload scans plus a Win Metta maintainer's own look), not VRI or CST text. VRI's Myanmar script is generated from a Devanagari master and is not a reliable reference for printed spelling.
 
-- **Tall `ါ` only in these contexts** (each also with `ေ`):
-  - Plain base `ခ ဂ င ဒ ပ ဝ` with no medial: `ခါ ဂါ ငါ ဒါ ပါ ဝါ`, `ခေါ် ဒေါ် ပေါင်း`, and in words such as `ပါရမီ`, `ဒါန`, `မဖြစ်ပါ`.
-  - The pairs `ဒွ ခွ ဝှ`: `ဒွါရ`, `ခွါ`, `ဇိဝှါ`. They are the only medial exceptions (small samples: ဒွ 112 of 235, ခွ 40 of 46, ဝှ 47 of 55; modern dictionary prose writes `ခွ` mostly short, 73 tall against 193 short, and Gemini's language review also called `ခွါ` wrong, so expect pushback and cite the decision).
-  - The stacks `ဒ္ဓ ပ္ပ ဂ္ဂ ဒ္ဒ ပ္ဖ ဂ္ဃ` and the kinzi stacks `င်္ခ င်္ဂ`: `သဒ္ဓါ`, `သဒ္ဒါ`, `သင်္ခါရ`.
-- **Short `ာ` everywhere else:**
-  - Every other medial (`ချာ ခြာ ပျာ ပြာ ဖွာ`, `ချော ခြောက် ပျော် ပြော နှောက်`, `ဒြာ ဂြာ`).
-  - Every other consonant (`တာ ကာ အာ မာ`, `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`), and plain `ဓ` (`ဓာတ်`, `ဓာတု`: never tall in print).
-  - Every other stack, including `က္ခ` (`သိက္ခာ`, not `သိက္ခါ`), `မ္ပ`, `န္ဓ`, `တ္တ န္တ မ္မ ဋ္ဌ ဗ္ဗ စ္ဆ န္န တ္ထ`, and the kinzi stacks `င်္ဃ င်္က`.
-- **Burmese lexical exception: `အဓိပ္ပာယ်` keeps the short `ာ`** although `ပ္ပ` is tall (decided by Win Metta; the dictionary data writes the word both ways, and no Myanmar Language Commission source was checked). In Pāḷi text the rule applies: `အဓိပ္ပါယော`, `သပ္ပါယ`. Burmese can have other lexicalised exceptions to the top-letter rule; `ခွ` is a candidate (Pāḷi print is tall, modern Burmese prose mostly short) but is not decided.
+- **The rule: the aa sign takes the form that suits the letter it sits next to.** Tall `ါ` if that letter is one of `ခ ဂ င ဒ ပ ဝ`, short `ာ` for every other letter. Which letter:
+  - **Plain consonant:** itself. Tall: `ခါ ဂါ ငါ ဒါ ပါ ဝါ`, `ခေါ် ဒေါ် ပေါင်း`, and in words such as `ပါရမီ`, `ဒါန`, `မဖြစ်ပါ`. Short: `တာ ကာ အာ မာ`, `ကြာ`, `မြန်မာ`, `မင်္ဂလာ`, and plain `ဓ` (`ဓာတ်`, `ဓာတု`: never tall in print).
+  - **Stack (virama `္`): the TOP consonant, not the bottom one.** Tall when the top is one of the six: `ဒ္ဓ ဒ္ဒ ပ္ပ ပ္ဖ ဂ္ဂ ဂ္ဃ` (`သဒ္ဓါ`, `သဒ္ဒါ`). Short otherwise: `က္ခ` (`သိက္ခာ`, not `သိက္ခါ`), `မ္ပ`, `န္ဓ`, `န္ဒ`, `တ္တ န္တ မ္မ ဋ္ဌ ဗ္ဗ စ္ဆ န္န တ္ထ`. The reason given: `ဒ` with a short `ာ` would look like `အ`, and the bottom consonant does not change what the sign sits next to.
+  - **Kinzi (`င်္`):** the consonant under the kinzi mark. Tall in `င်္ခ င်္ဂ` (`သင်္ခါရ`), short in `င်္ဃ င်္က`.
+  - **Medials:** any medial gives the short form (`ချာ ခြာ ပျာ ပြာ ဖွာ`, `ချော ခြောက် ပျော် ပြော နှောက်`, `ဒြာ ဂြာ`), except the pairs `ဒွ ခွ ဝှ`, which are tall (`ဒွါရ`, `ခွါ`, `ဇိဝှါ`; small samples: ဒွ 112 of 235, ခွ 40 of 46, ဝှ 47 of 55; modern dictionary prose writes `ခွ` mostly short, 73 tall against 193 short, and Gemini's language review also called `ခွါ` wrong, so expect pushback and cite the decision).
+  - **Evidence for the stack rule:** on the 67 stack and kinzi contexts with at least 30 OCR readings of the printed books, the top-letter rule matches the print in all 67; a bottom-letter rule fails 7 (`က္ခ`, `မ္ပ`, `ဒ္ဓ`, `န္ဒ` and their `ေ` forms). Only the table was tested, not a grammar book.
+- **Burmese lexical exception: `အဓိပ္ပာယ်` keeps the short `ာ`** although the top `ပ` would make it tall (decided by Win Metta; the dictionary data writes the word both ways, and no Myanmar Language Commission source was checked). In Pāḷi text the rule applies: `အဓိပ္ပါယော`, `သပ္ပါယ`. Burmese can have other lexicalised exceptions to the rule; `ခွ` is a candidate (Pāḷi print is tall, modern Burmese prose mostly short) but is not decided.
 - **`ကာ`, not `ကါ`, is the normal spelling.** `က` + `ါ` is a valid sequence and fine in a typing drill that practises the `ါ` key, but never write it in ordinary text or a word.
-- **Provisional (no print occurrences):** plain `င` is tall (`ငါ`) by Win Metta's decision, but it occurs in no root-text volume. `မ္ဓ ယ္ဓ ရ္ဓ` are short by analogy. `ဂ္ဃ` is tall on weak evidence.
-- **Not tested:** `ဈ`, `ဇ္ဈ`, `ဏ္ဏ`, `ဋ္ဋ`, `ဍ္ဍ`, `င်္ချ`. Readings are unanchored and short, but nobody has looked. Keep the spelling the source text uses, and ask when you have to choose.
+- **Provisional (no print occurrences):** plain `င` is tall (`ငါ`) by Win Metta's decision, but it occurs in no root-text volume. `မ္ဓ ယ္ဓ ရ္ဓ` follow the rule (short). Rare stacks such as `ဇ္ဂ က္ဂ လ္ဂ` become short under the rule with no print evidence.
+- **Not tested:** `ဈ`, `ဇ္ဈ`, `ဏ္ဏ`, `ဋ္ဋ`, `ဍ္ဍ`, `င်္ချ`, and a stack followed by a medial. Readings are unanchored and short, but nobody has looked. Keep the spelling the source text uses, and ask when you have to choose.
 
 ### D. Niggahīta (`ံ` `U+1036`) vs. Final Nasals (`န်` / `မ်`)
 
